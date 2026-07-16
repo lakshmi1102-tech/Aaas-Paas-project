@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "523512268907",
+    "project_id": "aas-paas-1f589",
+    "storage_bucket": "aas-paas-1f589.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:523512268907:android:617cdfa1e350e4ad6dc92e",
+        "android_client_info": {
+          "package_name": "com.example.my_projext"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAjsBQBZo5zIe-7YPE3LBQ9OozZfLpjnBY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

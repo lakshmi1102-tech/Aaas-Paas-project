@@ -3,11 +3,40 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:my_projext/homescreen.dart';
 import 'package:my_projext/languages.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:my_projext/providers/cart_providers.dart';
+// import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_fonts/google_fonts.dart';
-void main(){
-  runApp(Myapp());
+import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+
+
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options:
+    DefaultFirebaseOptions.currentPlatform,
+  );
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => CartProvider(),
+        ),
+      ],
+      child: const Myapp(),
+    ),
+  );
 }
+
+
+
+
 class Myapp extends StatelessWidget {
   const Myapp ({super.key});
 
@@ -40,36 +69,31 @@ class _SplashScreenState extends State<SplashScreen> {
         checkLogin();
       }
       
+      Future<void> checkLogin() async {
+  await Future.delayed(const Duration(seconds: 3));
 
-  Future<void> checkLogin() async {
-    // Get SharedPreferences object
-    final prefs = await SharedPreferences.getInstance();
+  final user = FirebaseAuth.instance.currentUser;
 
-    // Read login status
-    bool isLoggedIn = prefs.getBool("isLoggedIn") ?? false;
+  if (!mounted) return;
 
-    // Wait for 3 seconds (Splash Screen)
-    Timer(const Duration(seconds: 3), () {
-
-      if (isLoggedIn) {
-        // User already logged in
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => Homescreen(),
-          ), 
-        );
-
-      } else {
-        // User not logged in
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => LanguageSelectionScreen(),
-          ),
-        );
-      }
-    });
+  if (user != null) {
+    // User is already logged in
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const Homescreen(),
+      ),
+    );
+  } else {
+    // User is not logged in
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const LanguageSelectionScreen(),
+      ),
+    );
+  }
+  
   }
 
   @override

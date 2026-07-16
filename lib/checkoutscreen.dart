@@ -1,8 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:my_projext/homescreen.dart';
+import 'package:my_projext/models/product_model.dart';
+import 'package:provider/provider.dart';
+import 'package:my_projext/providers/cart_providers.dart';
+import 'package:my_projext/models/cart_item.dart';
+   class CheckOutScreen extends StatefulWidget {
 
-class CheckOutScreen extends StatefulWidget {
-  const CheckOutScreen({super.key});
+  final int totalAmount;
+  final List<CartItem> products;
+
+
+  const CheckOutScreen({
+    super.key,
+    required this.totalAmount,
+    required this.products,
+  });
 
   @override
   State<CheckOutScreen> createState() => _CheckOutScreenState();
@@ -203,58 +215,64 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
                   ),
 
                   const SizedBox(height: 18),
-
+                Column(
+                  children:widget.products.map((item){
                   /// Product row
-                  Row(
-                    children: [
-                      Container(
-                        height: 65,
-                        width: 65,
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFDFF0D8),
-                          borderRadius: BorderRadius.circular(14),
+                return  Padding(
+                    padding: const EdgeInsets.only(bottom: 15),
+                    child: Row(
+                      children: [
+                        Container(
+                          height: 65,
+                          width: 65,
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFDFF0D8),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Image.asset(
+                            item.product.image,
+                            fit: BoxFit.contain,
+                          ),
                         ),
-                        child: Image.asset(
-                          "assets/images/milk.jpg",
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-
-                      const SizedBox(width: 12),
-
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Amul Tazza Milk",
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
+                    
+                        const SizedBox(width: 12),
+                    
+                         Expanded(
+                          child: Column(
+                            crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                               item.product.name,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 4),
-                            Text(
-                              "1Ltr",
-                              style: TextStyle(
-                                color: Colors.grey,
+                              SizedBox(height: 4),
+                              Text(
+                               "${item.quantity} x ${item.product.quantity}" ,
+                                style: TextStyle(
+                                  color: Colors.grey,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-
-                      const Text(
-                        "₹120",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
+                    
+                         Text(
+                          "${item.totalPrice}",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
+                  );
+         }).toList(),
+            ),
 
                   const SizedBox(height: 18),
 
@@ -262,7 +280,7 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
                   Row(
                     mainAxisAlignment:
                         MainAxisAlignment.spaceBetween,
-                    children: const [
+                    children: [
                       Text(
                         "Total Amount Paid",
                         style: TextStyle(
@@ -271,7 +289,7 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
                         ),
                       ),
                       Text(
-                        "₹120",
+                       "₹${widget.totalAmount}",
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 20,
@@ -314,11 +332,20 @@ class _CheckOutScreenState extends State<CheckOutScreen> {
 
             TextButton(
               onPressed: () {
-                Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=>const Homescreen(),
-                ),
-                (route)=>false,
-                );
-              },
+
+        Provider.of<CartProvider>(
+         context,
+         listen: false,
+      ).clearCart();
+
+  Navigator.pushAndRemoveUntil(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const Homescreen(),
+    ),
+    (route) => false,
+  );
+},
               child: const Text(
                 "Continue shopping",
                 style: TextStyle(
