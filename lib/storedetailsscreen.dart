@@ -1,19 +1,23 @@
   import 'package:flutter/material.dart';
 import 'package:my_projext/cartbottomsheet.dart';
+import 'package:my_projext/models/product_model.dart';
 
 class StoreDetailsScreen extends StatelessWidget {
   final String imagePath;
   final String storeName;
   final String rating;
 
-  const StoreDetailsScreen({
+   StoreDetailsScreen({
     Key? key,
     required this.imagePath,
     required this.storeName,
     required this.rating,
   }) : super(key: key);
 
-  void showCartBottomSheet(BuildContext context) {
+  void showCartBottomSheet(
+    BuildContext context,
+    ProductModel product,
+    ) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -22,51 +26,75 @@ class StoreDetailsScreen extends StatelessWidget {
           top: Radius.circular(25),
         ),
       ),
-      builder: (_) =>  CartBottomSheetScreen(),
+      builder: (_) =>  CartBottomSheetScreen(
+        product: product,
+      ),
     );
   }
+    final List<ProductModel> groceryProducts = [
+    ProductModel(
+    id: "1",
+    name: "Amul Taaza Milk",
+    image: "assets/images/milk.jpg",
+    category: "Groceries",
+    quantity: "1 Ltr",
+    price: 120,
+    description: "Fresh Amul milk",
+  ),
+  ProductModel(
+    id: "2",
+    name: "Eggs",
+    image: "assets/images/eggs.jpg",
+    category: "Groceries",
+    quantity: "8 pcs",
+    price: 80,
+    description: "Farm fresh eggs",
+  ),
+  ProductModel(
+    id: "3",
+    name: "Curd",
+    image: "assets/images/dairy.jpg",
+    category: "Groceries",
+    quantity: "500 g",
+    price: 45,
+    description: "Fresh curd",
+  ),
+];
+  final List<ProductModel> vegetableProducts = [
+  ProductModel(
+    id: "4",
+    name: "Tomato",
+    image: "assets/images/tomato.png",
+    category: "Vegetables",
+    quantity: "1 kg",
+    price: 40,
+    description:
+        "Fresh farm tomatoes. Rich in vitamins and perfect for curries, salads, and daily cooking.",
+  ),
 
-  final List<Map<String, String>> groceryProducts = const [
-    {
-      "name": "Amul Taaza Milk",
-      "image": "assets/images/milk.jpg",
-      "qty": "1 Ltr",
-      "price": "₹120",
-    },
-    {
-      "name": "Eggs",
-      "image": "assets/images/eggs.jpg",
-      "qty": "8 pcs",
-      "price": "₹80",
-    },
-    {
-      "name": "Curd",
-      "image": "assets/images/dairy.jpg",
-      "qty": "500 g",
-      "price": "₹45",
-    },
-  ];
+  ProductModel(
+    id: "5",
+    name: "Onion",
+    image: "assets/images/onion.png",
+    category: "Vegetables",
+    quantity: "1 kg",
+    price: 35,
+    description:
+        "Fresh onions with excellent quality. Ideal for cooking and everyday kitchen use.",
+  ),
 
-  final List<Map<String, String>> vegetableProducts = const [
-    {
-      "name": "Tomato",
-      "image": "assets/images/milk.jpg",
-      "qty": "1 kg",
-      "price": "₹40",
-    },
-    {
-      "name": "Onion",
-      "image": "assets/images/eggs.jpg",
-      "qty": "1 kg",
-      "price": "₹35",
-    },
-    {
-      "name": "Potato",
-      "image": "assets/images/vegetables.jpg",
-      "qty": "1 kg",
-      "price": "₹30",
-    },
-  ];
+  ProductModel(
+    id: "6",
+    name: "Potato",
+    image: "assets/images/potato.png",
+    category: "Vegetables",
+    quantity: "1 kg",
+    price: 30,
+    description:
+        "Fresh potatoes carefully selected for quality. Suitable for fries, curries, and snacks.",
+  ),
+];
+
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +118,7 @@ class StoreDetailsScreen extends StatelessWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () {
-                    showCartBottomSheet(context);
+                    showCartBottomSheet(context,groceryProducts.first);
                   },
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
@@ -297,7 +325,7 @@ class StoreDetailsScreen extends StatelessWidget {
   Widget buildSection(
     BuildContext context, {
     required String title,
-    required List<Map<String, String>> products,
+    required List<ProductModel> products,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -342,14 +370,11 @@ class StoreDetailsScreen extends StatelessWidget {
                 child: SizedBox(
                   width: 180,
                   child: StoreProductCard(
-                    imagePath: product["image"]!,
-                    name: product["name"]!,
-                    qty: product["qty"]!,
-                    price: product["price"]!,
-                    onAddTap: () {
-                      showCartBottomSheet(context);
-                    },
-                  ),
+                      product:product,
+                      onAddTap: () {
+                  showCartBottomSheet(context,product);
+                  },
+                 ),
                 ),
               );
             },
@@ -361,18 +386,12 @@ class StoreDetailsScreen extends StatelessWidget {
 }
 
 class StoreProductCard extends StatelessWidget {
-  final String imagePath;
-  final String name;
-  final String qty;
-  final String price;
+  final ProductModel product;
   final VoidCallback? onAddTap;
 
   const StoreProductCard({
     super.key,
-    required this.imagePath,
-    required this.name,
-    required this.qty,
-    required this.price,
+    required this.product,
     this.onAddTap,
   });
 
@@ -399,7 +418,7 @@ class StoreProductCard extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(22),
                   child: Image.asset(
-                    imagePath,
+                    product.image,
                     height: 150,
                     fit: BoxFit.cover,
                   ),
@@ -410,7 +429,7 @@ class StoreProductCard extends StatelessWidget {
             const SizedBox(height: 12),
 
             Text(
-              name,
+              product.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
@@ -422,7 +441,7 @@ class StoreProductCard extends StatelessWidget {
             const SizedBox(height: 4),
 
             Text(
-              qty,
+              product.quantity,
               style: const TextStyle(
                 color: Colors.grey,
                 fontSize: 14,
@@ -434,7 +453,7 @@ class StoreProductCard extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  price,
+                  "₹${product.price}",
                   style: const TextStyle(
                     color: Color(0xFFE46A2E),
                     fontWeight: FontWeight.bold,

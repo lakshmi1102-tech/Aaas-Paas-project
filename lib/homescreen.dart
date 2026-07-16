@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:my_projext/accountscreen.dart';
-import 'package:my_projext/amulmilkscreen.dart';
 import 'package:my_projext/cartbottomsheet.dart';
 import 'package:my_projext/storedetailsscreen.dart';
+import 'package:my_projext/models/product_model.dart';
+import 'package:my_projext/productdetailsscreen.dart';
+
 
 class Homescreen extends StatefulWidget {
   const Homescreen({super.key});
@@ -15,7 +17,7 @@ class _HomescreenState extends State<Homescreen> {
   int selectedIndex = 0;
   String selectedCategory = "Groceries";
 
-  void showCartBottomSheet() {
+  void showCartBottomSheet(ProductModel product) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -24,56 +26,75 @@ class _HomescreenState extends State<Homescreen> {
           top: Radius.circular(25),
         ),
       ),
-      builder: (context) => CartBottomSheetScreen(),
+      builder: (context) => CartBottomSheetScreen(
+        product: product,
+      ),
     );
   }
+  
+  final List<ProductModel> allProducts = [
+  ProductModel(
+    id: "1",
+    name: "Amul Taaza Milk",
+    image: "assets/images/milk.jpg",
+    category: "Groceries",
+    quantity: "1 Ltr",
+    price: 120,
+      description: "Fresh Amul Taaza Milk. Rich in calcium and protein.",
+  ),
 
-  final List<Map<String, String>> allProducts = [
-    {
-      "name": "Amul Taaza Milk",
-      "image": "assets/images/milk.jpg",
-      "category": "Groceries",
-      "qty": "1 Ltr",
-      "price": "₹120",
-    },
-    {
-      "name": "Eggs",
-      "image": "assets/images/eggs.jpg",
-      "category": "Groceries",
-      "qty": "8 pcs",
-      "price": "₹80",
-    },
-    {
-      "name": "Rice",
-      "image": "assets/images/grains.jpg",
-      "category": "Grains",
-      "qty": "5 kg",
-      "price": "₹350",
-    },
-    {
-      "name": "Curd",
-      "image": "assets/images/dairy.jpg",
-      "category": "Dairy",
-      "qty": "500 g",
-      "price": "₹45",
-    },
-    {
-      "name": "Tomato",
-      "image": "assets/images/tomato.png",
-      "category": "Vegetables",
-      "qty": "1 kg",
-      "price": "₹40",
-    },
-    {
-      "name": "Onion",
-      "image": "assets/images/onion.png",
-      "category": "Vegetables",
-      "qty": "1 kg",
-      "price": "₹35",
-    },
-  ];
+  ProductModel(
+    id: "2",
+    name: "Eggs",
+    image: "assets/images/eggs.jpg",
+    category: "Groceries",
+    quantity: "8 pcs",
+    price: 80,
+    description: "Farm fresh eggs.",
+  ),
 
-  final List<Map<String, String>> stores = [
+  ProductModel(
+    id: "3",
+    name: "Rice",
+    image: "assets/images/grains.jpg",
+    category: "grains",
+    quantity: "5 kg",
+    price: 350,
+    description: "rghcvgbhj"
+  ),
+
+  ProductModel(
+    id: "4",
+    name: "Curd",
+    image: "assets/images/dairy.jpg",
+    category: "Dairy",
+    quantity: "500 g",
+    price: 45,
+    description: "vbnm"
+  ),
+
+  ProductModel(
+    id: "5",
+    name: "Tomato",
+    image: "assets/images/tomato.png",
+    category: "Vegetables",
+    quantity: "1 kg",
+    price: 40,
+    description: "ghj",
+  ),
+
+  ProductModel(
+    id: "6",
+    name: "Onion",
+    image: "assets/images/onion.png",
+    category: "Vegetables",
+    quantity: "1 kg",
+    price: 35,
+    description: "fghj"
+  ),
+ ];
+  
+   final List<Map<String, String>> stores = [
     {
       "image": "assets/images/store.jpg",
       "name": "Shiva Organic Store",
@@ -86,10 +107,11 @@ class _HomescreenState extends State<Homescreen> {
     },
   ];
 
+
   @override
   Widget build(BuildContext context) {
     final filteredProducts = allProducts
-        .where((item) => item["category"] == selectedCategory)
+        .where((item) => item.category == selectedCategory)
         .toList();
 
     return Scaffold(
@@ -344,24 +366,23 @@ SizedBox(
       final product = filteredProducts[index];
 
       return ProductCard(
-        imagePath: product["image"]!,
-        name: product["name"]!,
-        qty: product["qty"]!,
-        price: product["price"]!,
+        imagePath: product.image,
+        name: product.name,
+        qty: product.quantity,
+        price:"₹${product.price}" ,
 
         onTap: () {
-          if (product["name"] == "Amul Taaza Milk") {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => const AmulMilkScreen(),
+                builder: (_) => ProductDetailsScreen(
+                  product: product,
+                ),
               ),
-            );
-          }
+            ); 
         },
-
         onAddTap: () {
-          showCartBottomSheet();
+          showCartBottomSheet(product);
         },
       );
     },
