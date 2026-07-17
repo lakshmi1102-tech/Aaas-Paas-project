@@ -43,6 +43,15 @@ class StoreDetailsScreen extends StatelessWidget {
   ),
   ProductModel(
     id: "2",
+    name: "Amul Taaza Milk",
+    image: "assets/images/eggs.jpg",
+    category: "Groceries",
+    quantity: "1 Ltr",
+    price: 120,
+    description: "Fresh Amul milk",
+  ),
+  ProductModel(
+    id: "3",
     name: "Eggs",
     image: "assets/images/eggs.jpg",
     category: "Groceries",
@@ -51,10 +60,10 @@ class StoreDetailsScreen extends StatelessWidget {
     description: "Farm fresh eggs",
   ),
   ProductModel(
-    id: "3",
+    id: "4",
     name: "Curd",
     image: "assets/images/dairy.jpg",
-    category: "Groceries",
+    category: "Dairy",
     quantity: "500 g",
     price: 45,
     description: "Fresh curd",
@@ -62,9 +71,9 @@ class StoreDetailsScreen extends StatelessWidget {
 ];
   final List<ProductModel> vegetableProducts = [
   ProductModel(
-    id: "4",
+    id: "5",
     name: "Tomato",
-    image: "assets/images/tomato.png",
+    image: "assets/images/milk.jpg",
     category: "Vegetables",
     quantity: "1 kg",
     price: 40,
@@ -73,9 +82,9 @@ class StoreDetailsScreen extends StatelessWidget {
   ),
 
   ProductModel(
-    id: "5",
+    id: "6",
     name: "Onion",
-    image: "assets/images/onion.png",
+    image: "assets/images/eggs.jpg",
     category: "Vegetables",
     quantity: "1 kg",
     price: 35,
@@ -84,10 +93,20 @@ class StoreDetailsScreen extends StatelessWidget {
   ),
 
   ProductModel(
-    id: "6",
+    id: "7",
     name: "Potato",
-    image: "assets/images/potato.png",
+    image: "assets/images/milk.jpg",
     category: "Vegetables",
+    quantity: "1 kg",
+    price: 30,
+    description:
+        "Fresh potatoes carefully selected for quality. Suitable for fries, curries, and snacks.",
+  ),
+  ProductModel(
+    id: "8",
+    name: "grains",
+    image: "assets/images/milk.jpg",
+    category: "grains",
     quantity: "1 kg",
     price: 30,
     description:

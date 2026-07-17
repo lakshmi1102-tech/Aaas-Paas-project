@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:my_projext/homescreen.dart';
 import 'package:my_projext/languages.dart';
+import 'package:my_projext/main_navigationscreen.dart';
 import 'package:my_projext/providers/cart_providers.dart';
 // import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -81,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => const Homescreen(),
+        builder: (context) => MainNavigationScreen(),
       ),
     );
   } else {

@@ -1,39 +1,31 @@
 import 'package:flutter/material.dart';
-// import 'package:my_projext/amulmilkscreen.dart';
-import 'package:my_projext/productdetailsscreen.dart';
-import 'package:my_projext/providers/cart_providers.dart';
 import 'package:provider/provider.dart';
-import 'package:my_projext/models/product_model.dart';
 
+import 'package:my_projext/models/product_model.dart';
+import 'package:my_projext/providers/cart_providers.dart';
+import 'package:my_projext/productdetailsscreen.dart';
 
 class CartBottomSheetScreen extends StatefulWidget {
-       final ProductModel product;
+  final ProductModel product;
 
-  const CartBottomSheetScreen(
-    {
-      super.key,
-      required this.product,
-      }
-      );
+  const CartBottomSheetScreen({
+    super.key,
+    required this.product,
+  });
 
   @override
   State<CartBottomSheetScreen> createState() =>
       _CartBottomSheetScreenState();
 }
 
-class _CartBottomSheetScreenState extends State<CartBottomSheetScreen> {
-  
+class _CartBottomSheetScreenState
+    extends State<CartBottomSheetScreen> {
   @override
   Widget build(BuildContext context) {
-     final cartProvider = Provider.of<CartProvider>(
-                        context,
-                     listen: false,
-                  );
-
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.60,
-      minChildSize: 0.6,
+      minChildSize: 0.60,
       maxChildSize: 0.95,
       builder: (context, scrollController) {
         return Container(
@@ -44,11 +36,11 @@ class _CartBottomSheetScreenState extends State<CartBottomSheetScreen> {
             ),
           ),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             children: [
+
               Stack(
                 children: [
-                  // Green background container
+
                   Container(
                     height: 300,
                     width: double.infinity,
@@ -82,17 +74,15 @@ class _CartBottomSheetScreenState extends State<CartBottomSheetScreen> {
                           begin: Alignment.bottomCenter,
                           end: Alignment.topCenter,
                           colors: [
-                           Color(0xCCFFFFFF), // white with ~80% opacity
-                           Color(0x80FFFFFF), // white with ~50% opacity
-                          Color(0x00FFFFFF),
+                            Color(0xCCFFFFFF),
+                            Color(0x80FFFFFF),
+                            Color(0x00FFFFFF),
                           ],
-                          stops: [0.0, 0.5, 1.0],
                         ),
                       ),
                     ),
                   ),
 
-                  // Down arrow button
                   Positioned(
                     top: 20,
                     left: 20,
@@ -100,13 +90,16 @@ class _CartBottomSheetScreenState extends State<CartBottomSheetScreen> {
                       radius: 22,
                       backgroundColor: Colors.white,
                       child: IconButton(
-                        icon: const Icon(Icons.keyboard_arrow_down),
-                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(
+                          Icons.keyboard_arrow_down,
+                        ),
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
                       ),
                     ),
                   ),
 
-                  // Favorite button
                   Positioned(
                     top: 20,
                     right: 75,
@@ -114,13 +107,14 @@ class _CartBottomSheetScreenState extends State<CartBottomSheetScreen> {
                       radius: 22,
                       backgroundColor: Colors.white,
                       child: IconButton(
-                        icon: const Icon(Icons.favorite_border),
+                        icon: const Icon(
+                          Icons.favorite_border,
+                        ),
                         onPressed: () {},
                       ),
                     ),
                   ),
 
-                  // Share button
                   Positioned(
                     top: 20,
                     right: 20,
@@ -139,20 +133,24 @@ class _CartBottomSheetScreenState extends State<CartBottomSheetScreen> {
               const SizedBox(height: 20),
 
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children:  [
+                  mainAxisAlignment:
+                      MainAxisAlignment.spaceBetween,
+                  children: [
+
                     Text(
-                     widget.product.name,
-                      style: TextStyle(
+                      widget.product.name,
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+
                     Text(
-                     "₹${widget.product.price}",
-                      style: TextStyle(
+                      "₹${widget.product.price}",
+                      style: const TextStyle(
                         fontSize: 24,
                         color: Color(0xFFA53C0B),
                         fontWeight: FontWeight.bold,
@@ -162,13 +160,14 @@ class _CartBottomSheetScreenState extends State<CartBottomSheetScreen> {
                 ),
               ),
 
-               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20),
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                   widget.product.quantity,
-                    style: TextStyle(
+                    widget.product.quantity,
+                    style: const TextStyle(
                       color: Colors.grey,
                       fontSize: 16,
                     ),
@@ -176,72 +175,187 @@ class _CartBottomSheetScreenState extends State<CartBottomSheetScreen> {
                 ),
               ),
 
-              const SizedBox(height: 15),
+              const SizedBox(height: 20),
 
-              Container(
-                padding: EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 8,),
-                margin: EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.grey.shade200,width: 2)
+          Consumer<CartProvider>(
+  builder: (context, cartProvider, child) {
+    bool isInCart = cartProvider.isInCart(widget.product);
+    int quantity = cartProvider.getQuantity(widget.product);
+
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      padding: const EdgeInsets.all(6),
+      height: 70,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(35),
+        border: Border.all(
+          color: Colors.grey.shade300,
+        ),
+      ),
+
+      child: isInCart
+          ? Row(
+              children: [
+
+                // Quantity Section
+                Expanded(
+                  flex: 4,
+                  child: Container(
+                    height: 56,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      color: Colors.grey.shade100,
+                    ),
+
+                    child: Row(
+                      mainAxisAlignment:
+                          MainAxisAlignment.spaceEvenly,
+                      children: [
+
+                        IconButton(
+                          onPressed: () {
+                            cartProvider.decrement(
+                              widget.product,
+                            );
+                          },
+                          icon: const Icon(
+                            Icons.remove,
+                            color: Color(0xFF0A6B3A),
+                          ),
+                        ),
+
+                        Text(
+                          "$quantity",
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        IconButton(
+                          onPressed: () {
+                            cartProvider.increment(
+                              widget.product,
+                            );
+                          },
+                          icon: const Icon(
+                            Icons.add,
+                            color: Color(0xFF0A6B3A),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                width: double.infinity,
-                height: 80,
+
+                const SizedBox(width: 10),
+
+                // Cart Button
+                Expanded(
+                  flex: 5,
+                  child: SizedBox(
+                    height: 56,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                ProductDetailsScreen(
+                              product: widget.product,
+                            ),
+                          ),
+                        );
+                      },
+
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor:
+                            const Color(0xFF0A6B3A),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(30),
+                        ),
+                      ),
+
+                      child: const Row(
+                        mainAxisAlignment:
+                            MainAxisAlignment.spaceEvenly,
+                        children: [
+
+                          Icon(
+                            Icons.shopping_cart_outlined,
+                            color: Colors.white,
+                          ),
+
+                          Text(
+                            "Cart",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+
+                          Icon(
+                            Icons.arrow_forward,
+                            color: Colors.white,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : SizedBox(
+              width: double.infinity,
               child: ElevatedButton(
+                onPressed: () {
+                  cartProvider.addToCart(
+                    widget.product,
+                  );
+                },
 
-                 style: ElevatedButton.styleFrom(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor:
+                      const Color(0xFF0A6B3A),
+                  shape: RoundedRectangleBorder(
+                    borderRadius:
+                        BorderRadius.circular(35),
+                  ),
+                ),
 
-                backgroundColor: const Color(0xFF0A6B3A),
+                child: const Row(
+                  mainAxisAlignment:
+                      MainAxisAlignment.spaceBetween,
+                  children: [
 
-                shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(35),
-             ),
+                    Text(
+                      "Add to Cart",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight:
+                            FontWeight.bold,
+                      ),
+                    ),
+
+                    Icon(
+                      Icons.arrow_forward,
+                      color: Colors.white,
+                    ),
+                  ],
+                ),
+              ),
             ),
-
-
-      onPressed: () {
-      cartProvider.addToCart(
-        widget.product,
-      );
-
-      Navigator.pop(context);
-
-    },
-
-
-    child: const Row(
-
-      mainAxisAlignment:
-          MainAxisAlignment.spaceBetween,
-
-      children: [
-
-        Text(
-          "Add to Cart",
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-
-
-        Icon(
-          Icons.arrow_forward,
-          color: Colors.white,
-          size: 30,
-        ),
-
-      ],
-
-    ),
-
-  ),
+    );
+  },
 ),
-  const SizedBox(height: 20),
-            ],
+
+const SizedBox(height: 10),
+                ],
           ),
         );
       },

@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:my_projext/checkoutscreen.dart';
 import 'package:my_projext/providers/cart_providers.dart';
 import 'package:provider/provider.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 
 class OrderSummaryScreen extends StatefulWidget {
   const OrderSummaryScreen(
@@ -14,9 +17,51 @@ class OrderSummaryScreen extends StatefulWidget {
   State<OrderSummaryScreen> createState() => _OrderSummaryScreenState();
 }
 
+
+
 class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
   
   bool showOrderPopup = false;
+  int finalAmount=0;
+  Future<void> placeOrder(int finalAmount) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      return;
+    }
+
+    final cartProvider = Provider.of<CartProvider>(
+      context,
+      listen: false,
+    );
+
+    await FirebaseFirestore.instance.collection("orders").add({
+  "userId": user.uid,
+  "status": "Placed",
+  "orderDate": Timestamp.now(),
+  "totalItems": cartProvider.totalItems,
+  "totalAmount":finalAmount,
+
+  // First product details (for Orders screen)
+  "productNames": cartProvider.cartItems.map((item){
+    return item.product.name;
+  }).toList(),
+  "quantities": cartProvider.cartItems.map((item){
+    return item.product.name;
+  }).toList(),
+
+  // Complete cart
+  "products": cartProvider.cartItems.map((item) {
+    return {
+      "productId": item.product.id,
+      "name": item.product.name,
+      "image": item.product.image,
+      "price": item.product.price,
+      "quantity": item.quantity,
+      "totalPrice": item.totalPrice,
+    };
+  }).toList(),
+});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +76,7 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
 
      int offer = 50;
       int taxes = 50;
-     int finalAmount = itemsTotal - offer + taxes;
+     finalAmount = itemsTotal - offer + taxes;
 
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
@@ -510,7 +555,8 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                             BorderRadius.circular(30),
                       ),
                     ),
-                    onPressed: () {
+                    onPressed: () async{
+                       await placeOrder(finalAmount);
                         setState(() {
                          showOrderPopup = true;
                        });
