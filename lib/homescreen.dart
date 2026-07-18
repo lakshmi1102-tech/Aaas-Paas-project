@@ -143,9 +143,7 @@ class _HomescreenState extends State<Homescreen> {
         .where((item) => item.category == selectedCategory)
         .toList();
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
+    return SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -451,8 +449,8 @@ SizedBox(
 ],
  ),
  ),
-),
 );
+
 
 }
 }
