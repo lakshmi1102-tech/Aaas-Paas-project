@@ -43,7 +43,7 @@ class StoreDetailsScreen extends StatelessWidget {
   ),
   ProductModel(
     id: "2",
-    name: "Amul Taaza Milk",
+    name: "Milk",
     image: "assets/images/eggs.jpg",
     category: "Groceries",
     quantity: "1 Ltr",
@@ -106,7 +106,7 @@ class StoreDetailsScreen extends StatelessWidget {
     id: "8",
     name: "grains",
     image: "assets/images/milk.jpg",
-    category: "grains",
+    category: "Grains",
     quantity: "1 kg",
     price: 30,
     description:
@@ -118,7 +118,7 @@ class StoreDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:Colors.grey.shade200,
+      backgroundColor:const Color.fromARGB(255, 14, 1, 1),
 
       bottomNavigationBar: SafeArea(
         child: Container(

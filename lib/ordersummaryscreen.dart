@@ -22,6 +22,7 @@ class OrderSummaryScreen extends StatefulWidget {
 class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
   
   bool showOrderPopup = false;
+  bool isPlacingOrder = false;
   int finalAmount=0;
   Future<void> placeOrder(int finalAmount) async {
     final user = FirebaseAuth.instance.currentUser;
@@ -555,28 +556,37 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                             BorderRadius.circular(30),
                       ),
                     ),
-                    onPressed: () async{
-                       await placeOrder(finalAmount);
-                        setState(() {
-                         showOrderPopup = true;
-                       });
-        
-                    Timer(
-                      const Duration(seconds: 2), 
-                      () {
-                      if (mounted){
-                     Navigator.pushReplacement(
-                     context,
-                     MaterialPageRoute(
-                      builder: (_) => CheckOutScreen(
-                        totalAmount:finalAmount,
-                        products:cartProvider.cartItems,
-                      ),
-                    ),
-                  );
-                 }
-                });
-                 },
+                    onPressed: isPlacingOrder
+    ? null
+    : () async {
+
+        setState(() {
+          isPlacingOrder = true;
+        });
+
+        await placeOrder(finalAmount);
+
+        setState(() {
+          showOrderPopup = true;
+        });
+
+        Timer(
+          const Duration(seconds: 2),
+          () {
+            if (mounted) {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => CheckOutScreen(
+                    totalAmount: finalAmount,
+                    products: cartProvider.cartItems,
+                  ),
+                ),
+              );
+            }
+          },
+        );
+      },
                     child: const Text(
                       "Proceed To Pay",
                       style: TextStyle(

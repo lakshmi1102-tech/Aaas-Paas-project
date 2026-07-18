@@ -57,7 +57,7 @@ class _HomescreenState extends State<Homescreen> {
     id: "3",
     name: "Rice",
     image: "assets/images/grains.jpg",
-    category: "grains",
+    category: "Grains",
     quantity: "5 kg",
     price: 350,
     description: "rghcvgbhj"
@@ -76,22 +76,51 @@ class _HomescreenState extends State<Homescreen> {
   ProductModel(
     id: "5",
     name: "Tomato",
-    image: "assets/images/tomato.png",
+    image: "assets/images/milk.jpg",
     category: "Vegetables",
     quantity: "1 kg",
     price: 40,
-    description: "ghj",
+    description: "ghj dfcgvhbnmdfghjklfgvhbjnkml,",
   ),
 
   ProductModel(
     id: "6",
     name: "Onion",
-    image: "assets/images/onion.png",
+    image: "assets/images/eggs.jpg",
     category: "Vegetables",
     quantity: "1 kg",
     price: 35,
-    description: "fghj"
+    description: "fghjsdfghjvbndfgvhk sdfghjnmeghjk zsxdcfvgbhnjmkdfg szdxfcgvbnm"
   ),
+
+  ProductModel(
+    id: "7",
+    name: "Onion",
+    image: "assets/images/milk.jpg",
+    category: "Vegetables",
+    quantity: "1 kg",
+    price: 35,
+    description: "fghjsdfghjvbndfgvhk sdfghjnmeghjk zsxdcfvgbhnjmkdfg szdxfcgvbnm"
+  ),
+  ProductModel(
+    id: "8",
+    name: "curd",
+    image: "assets/images/dairy.jpg",
+    category: "Dairy",
+    quantity: "500 g",
+    price: 45,
+    description: "vbnm"
+  ),
+  ProductModel(
+    id: "9",
+    name: "Curd",
+    image: "assets/images/dairy.jpg",
+    category: "Grains",
+    quantity: "500 g",
+    price: 45,
+    description: "vbnm"
+  ),
+  
  ];
   
    final List<Map<String, String>> stores = [
